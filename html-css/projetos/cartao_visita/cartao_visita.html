@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartão de visita digital</title>
+<style>
+  /* Cores como variáveis: troque aqui e o cartão inteiro muda */
+  :root {
+    --bg: #e8ecf4;
+    --card: #ffffff;
+    --text: #1c2236;
+    --muted: #6b7390;
+    --accent: #5b6cff;
+    --line: #e4e8f2;
+    --shadow-1: rgba(28, 34, 54, 0.08);
+    --shadow-2: rgba(28, 34, 54, 0.18);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11141f; --card: #1b2030; --text: #eef0f8; --muted: #9aa3c0;
+      --accent: #8190ff; --line: #2a3047;
+      --shadow-1: rgba(0, 0, 0, 0.3); --shadow-2: rgba(0, 0, 0, 0.55);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11141f; --card: #1b2030; --text: #eef0f8; --muted: #9aa3c0;
+    --accent: #8190ff; --line: #2a3047;
+    --shadow-1: rgba(0, 0, 0, 0.3); --shadow-2: rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+
+  /* FLEXBOX 1: centraliza o cartão na tela, na horizontal e na vertical */
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+
+  /* FLEXBOX 2: coluna, com tudo alinhado ao centro */
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 360px;
+    padding: 40px 28px 28px;
+    text-align: center;
+    background: var(--card);
+    border-radius: 24px;
+    /* SOMBRAS EM CAMADAS: uma curta e nítida + uma longa e suave = profundidade realista */
+    box-shadow:
+      0 1px 2px var(--shadow-1),
+      0 8px 16px var(--shadow-1),
+      0 24px 48px var(--shadow-2);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 4px var(--shadow-1),
+      0 14px 28px var(--shadow-1),
+      0 36px 72px var(--shadow-2);
+  }
+
+  .avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), #a06bff);
+    /* Anel branco + sombra colorida */
+    box-shadow: 0 0 0 5px var(--card), 0 10px 24px rgba(91, 108, 255, 0.45);
+  }
+
+  .name { font-size: 1.5rem; font-weight: 700; }
+  .role { color: var(--accent); font-weight: 600; font-size: .95rem; }
+  .bio  { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
+  /* FLEXBOX 3: linha com divisor e itens espaçados igualmente */
+  .info {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .info div { display: flex; flex-direction: column; gap: 2px; }
+  .info strong { font-size: 1.1rem; }
+  .info span { font-size: .75rem; color: var(--muted); }
+
+  /* FLEXBOX 4: botões lado a lado; flex: 1 divide o espaço igualmente */
+  .actions { display: flex; gap: 12px; width: 100%; }
+  .btn {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(91, 108, 255, 0.4);
+  }
+  .btn.secondary {
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 6px var(--shadow-1);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary:hover { box-shadow: 0 10px 22px rgba(91, 108, 255, 0.55); }
+  .btn:active { transform: translateY(0); box-shadow: inset 0 2px 4px var(--shadow-2); }
+
+  .links { display: flex; gap: 14px; }
+  .links a {
+    display: flex; justify-content: center; align-items: center;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-size: .8rem; font-weight: 700;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--bg);
+    /* Sombra "neumórfica": uma clara e uma escura */
+    box-shadow: 3px 3px 8px var(--shadow-1), -3px -3px 8px rgba(255, 255, 255, 0.5);
+    transition: color .15s ease;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .links a { box-shadow: 3px 3px 8px rgba(0,0,0,.4), -3px -3px 8px rgba(255,255,255,.04); }
+  }
+  .links a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+  <article class="card">
+    <div class="avatar">AS</div>
+
+    <div>
+      <h1 class="name">Ana Souza</h1>
+      <p class="role">Desenvolvedora Front-end</p>
+    </div>
+
+    <p class="bio">Crio interfaces simples, acessíveis e agradáveis de usar. Apaixonada por CSS e design de interação.</p>
+
+    <div class="info">
+      <div><strong>5 anos</strong><span>Experiência</span></div>
+      <div><strong>48</strong><span>Projetos</span></div>
+      <div><strong>São Paulo</strong><span>Localização</span></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="mailto:ana@exemplo.com">Contato</a>
+      <a class="btn secondary" href="#">Portfólio</a>
+    </div>
+
+    <nav class="links" aria-label="Redes sociais">
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="GitHub">GH</a>
+      <a href="#" aria-label="Instagram">IG</a>
+    </nav>
+  </article>
+</body>
+</html>

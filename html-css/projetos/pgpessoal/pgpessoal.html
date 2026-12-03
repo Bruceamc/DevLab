@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marina Duarte – Designer de produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF0EF; --surface:#F7FAF9; --ink:#14272B; --muted:#4F6568;
+  --accent:#1F6F6B; --mark:#F2B544; --line:#C9D6D4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A1C; --surface:#162427; --ink:#E6EEEC; --muted:#9DB2B1;
+    --accent:#6CC4BC; --mark:#F2B544; --line:#2A3D40; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A1C; --surface:#162427; --ink:#E6EEEC; --muted:#9DB2B1;
+  --accent:#6CC4BC; --mark:#F2B544; --line:#2A3D40; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:4px}
+
+.page{max-width:68rem;margin:0 auto;padding:3rem 1.5rem 4rem;display:grid;grid-template-columns:19rem 1fr;gap:4rem;align-items:start}
+
+/* coluna lateral */
+.side{position:sticky;top:2rem}
+.photo{width:100%;max-width:16rem;aspect-ratio:1;border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;background:var(--accent);overflow:hidden;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.side h1{font-size:2.4rem;margin-top:1.5rem}
+.role{color:var(--muted);margin:.4rem 0 0}
+.place{color:var(--muted);margin:.2rem 0 0;font-size:.95rem}
+.links{list-style:none;padding:0;margin:1.75rem 0 0;display:grid;gap:.25rem}
+.links a{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.links a:hover{color:var(--accent)}
+.links span{color:var(--muted);font-weight:400;font-size:.95rem}
+.cta{display:inline-block;margin-top:1.5rem;background:var(--ink);color:var(--bg);padding:.75rem 1.25rem;border-radius:.5rem;text-decoration:none;font-weight:500}
+.cta:hover{background:var(--accent);color:var(--bg)}
+
+/* conteúdo */
+main section+section{margin-top:3.5rem}
+h2{font-size:1.6rem;margin-bottom:1rem}
+.lead{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:500;line-height:1.2;margin:0 0 1.25rem;max-width:30ch}
+.lead mark{background:linear-gradient(transparent 62%,var(--mark) 62%);color:inherit}
+p{max-width:62ch;margin:0 0 1rem}
+
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0}
+.tags li{border:1px solid var(--line);background:var(--surface);padding:.3rem .8rem;border-radius:99px;font-size:.95rem}
+
+.projects{display:grid;gap:1rem}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem 1.5rem}
+.project h3{font-size:1.2rem}
+.project p{margin:.4rem 0 .6rem;color:var(--muted)}
+.project a{color:var(--accent);font-weight:500}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding-bottom:1.5rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.25rem - 6px);top:.5rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.timeline b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700}
+.timeline small{display:block;color:var(--muted)}
+
+.quote{border-left:4px solid var(--mark);padding:.25rem 0 .25rem 1.25rem;margin:0}
+.quote p{font-size:1.15rem;margin-bottom:.4rem}
+.quote cite{color:var(--muted);font-style:normal;font-size:.95rem}
+
+footer{margin-top:4rem;color:var(--muted);font-size:.9rem}
+
+@media (max-width:52rem){
+  .page{grid-template-columns:1fr;gap:2.5rem;padding-top:2rem}
+  .side{position:static}
+  .photo{max-width:12rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .photo{animation:pop .7s ease-out both}
+  @keyframes pop{from{transform:scale(.9) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="side">
+    <span class="photo">
+      <!-- Troque o src pela sua foto: <img src="minha-foto.jpg" alt="Foto de ..."> -->
+      <img alt="Foto de Marina Duarte" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%231F6F6B'/%3E%3Ctext x='100' y='125' font-family='sans-serif' font-size='80' font-weight='700' fill='%23F7FAF9' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
+    </span>
+    <h1>Marina Duarte</h1>
+    <p class="role">Designer de produto</p>
+    <p class="place">São Paulo, Brasil · Aceita projetos remotos</p>
+
+    <ul class="links">
+      <li><a href="https://linkedin.com/in/seu-usuario">LinkedIn <span>/in/marinaduarte</span></a></li>
+      <li><a href="https://github.com/seu-usuario">GitHub <span>@marinaduarte</span></a></li>
+      <li><a href="https://instagram.com/seu-usuario">Instagram <span>@marina.design</span></a></li>
+      <li><a href="mailto:oi@seudominio.com">E-mail <span>oi@seudominio.com</span></a></li>
+    </ul>
+    <a class="cta" href="mailto:oi@seudominio.com">Vamos conversar</a>
+  </aside>
+
+  <main>
+    <section>
+      <p class="lead">Desenho produtos digitais que <mark>as pessoas entendem</mark> de primeira.</p>
+      <p>Sou designer há oito anos, com foco em aplicativos de saúde e finanças. Gosto de transformar fluxos confusos em telas simples, trabalhando lado a lado com quem programa e com quem usa o produto.</p>
+      <p>Fora do trabalho, faço cerâmica, pedalo aos domingos e mantenho uma newsletter sobre design com quase mil leitores.</p>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">No que sou boa</h2>
+      <ul class="tags">
+        <li>Pesquisa com usuários</li><li>Prototipação</li><li>Design systems</li>
+        <li>Figma</li><li>HTML e CSS</li><li>Acessibilidade</li><li>Facilitação de workshops</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projetos">
+      <h2 id="projetos">Projetos em destaque</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>App de consultas online</h3>
+          <p>Redesenho do agendamento, que reduziu em 35% o abandono antes da confirmação.</p>
+          <a href="#">Ver estudo de caso</a>
+        </article>
+        <article class="project">
+          <h3>Design system do banco Alvo</h3>
+          <p>Biblioteca com 60 componentes, adotada por seis equipes.</p>
+          <a href="#">Ver estudo de caso</a>
+        </article>
+        <article class="project">
+          <h3>Newsletter Linha Fina</h3>
+          <p>Textos semanais sobre design e carreira, publicados desde 2022.</p>
+          <a href="#">Ler a newsletter</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="trajetoria">
+      <h2 id="trajetoria">Trajetória</h2>
+      <ul class="timeline">
+        <li><b>Designer sênior, Alvo Bank</b><small>2022 até hoje</small></li>
+        <li><b>Designer de produto, Clínica Já</b><small>2019 a 2022</small></li>
+        <li><b>Designer júnior, Estúdio Pixel</b><small>2016 a 2019</small></li>
+        <li><b>Graduação em Design, USP</b><small>2012 a 2016</small></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="depoimento">
+      <h2 id="depoimento">O que dizem</h2>
+      <blockquote class="quote">
+        <p>A Marina deixou claro o que importava para o usuário e a equipe inteira entrou no ritmo.</p>
+        <cite>Carlos Mendes, gerente de produto</cite>
+      </blockquote>
+    </section>
+
+    <footer>© 2026 Marina Duarte. Atualizado em dezembro de 2026.</footer>
+  </main>
+</div>
+</body>
+</html>

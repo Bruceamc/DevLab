@@ -1,0 +1,310 @@
+/* ===== Reset básico ===== */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Inter', sans-serif;
+    color: #E0E0E0;
+    line-height: 1.6;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== Header ===== */
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: #121212;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333333;
+}
+/* Logo */
+header .logo{
+    display: flex;
+    align-items: center;
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #E0E0E0;
+    gap: 0.5rem;
+}
+header .logo img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+/* Menu */
+nav ul{
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+nav ul li a{
+    color: white;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+nav ul li a:hover{
+    color: white;
+    background-color: #1abc9c;
+}
+/* Botões do header */
+.botoes-extra{
+    display: flex;
+    gap: 1rem;
+}
+.botao-login{
+    padding: 0.5rem 1rem;
+    border: 2px solid #1abc9c;
+    border-radius: 5px;
+    font-weight: 600;
+    color: #1abc9c;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+.botao-login:hover{
+    background-color: #1abc9c;
+    color: black;
+    transform: scale(1.05);
+}
+.botao-cadastro{
+    padding: 0.5rem 1rem;
+    color: #1abc9c;
+    border-radius: 5px;
+    border: 2px solid #1abc9c;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+.botao-cadastro:hover{
+    background-color: #1abc9c;
+    color: black;
+    transform: scale(1.05);
+}
+.botao-projeto{
+    padding: 0.5rem 1rem;
+    color: #1abc9c;
+    border-radius: 5px;
+    border: 2px solid #1abc9c;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+.botao-projeto:hover{
+    background-color: #1abc9c;
+    color: black;
+    transform: scale(1.05);
+}
+
+
+/* ===== inicio =====  */
+.inicio{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 500px;
+    padding: 0 2rem;
+    background-color: #f9f9f9;
+}
+.inicio h1{
+    font-family: 'Merriweather', serif;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #121212;
+}
+.inicio p{
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #121212;
+}
+
+/* ===== projeto ===== */
+.projeto{
+    padding: 5rem 5%;
+    background-color: #121212;
+}
+.projeto h2{
+    font-family: 'Merriweather', serif;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.projeto h3{
+    color: #121212;
+}
+.projeto-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+.card{
+    background-color: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgb(255, 255, 255);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px #1abc9c;
+}
+.card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.card-projeto{
+    padding: 1rem;
+}
+.card-projeto h3{
+    font-family: 'Merriweather', serif;
+    margin-bottom: 0.5rem;
+}
+.card-projeto p{
+    font-size: 0.95rem;
+    color: #121212;
+    margin-bottom: 1rem;
+}
+.card-projeto a{
+    display: inline-block;
+    color: #1abc9c;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 2px solid #1abc9c;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+.card-projeto a:hover{
+    background-color: #1abc9c;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+.card-projeto a:hover{
+    color: black;
+}
+
+/* Sobre */
+.about{
+    padding: 5rem 5%;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.about img{
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 2rem;
+    object-fit: cover;
+}
+
+.about h2{
+    font-family: 'Merriweather', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #16a085;
+}
+
+.about p{
+    max-width: 700px;
+    color: #121212;
+    margin-bottom: 1rem;
+}
+
+/* Atualizações */
+.updates{
+    padding: 5rem 5%;
+    background-color: #121212;
+}
+
+.updates h2{
+    font-family: 'Merriweather', serif;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.updates-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.update-card{
+    background-color: #E0E0E0;
+    color: #121212;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.update-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.update-card h3{
+    font-family: 'Merriweather', serif;
+    margin-bottom: 0.5rem;
+}
+
+.update-card p{
+    font-size: 0.95rem;
+    color: #555;
+}
+.update-card a{
+    color: #16a085;
+}
+
+/* ===== Footer ===== */
+footer{
+    background-color: #ffffff;
+    padding: 3rem 5%;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+footer p{
+    margin-bottom: 1rem;
+    color:black;
+}
+footer a{
+    margin: 0 0.5rem;
+    color: #1abc9c;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+footer a:hover{
+    color: #16a085;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 768px){
+    .inicio h1{
+        font-size: 2.2rem;
+    }
+
+    .inicio p{
+        font-size: 1rem;
+    }
+}
+
+

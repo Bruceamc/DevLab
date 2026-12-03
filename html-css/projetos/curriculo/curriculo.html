@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Currículo – Marina Alves</title>
+<style>
+:root {
+  --bg: #eef1ec;
+  --paper: #ffffff;
+  --ink: #1f2a24;
+  --muted: #5b6a61;
+  --side: #23423a;
+  --side-ink: #e8f0ea;
+  --accent: #c9a227;
+  --line: #d5dcd6;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121915;
+    --paper: #1b2520;
+    --ink: #e6ede8;
+    --muted: #9bab9f;
+    --side: #0f2a24;
+    --side-ink: #e8f0ea;
+    --line: #2f3d35;
+  }
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+.cv {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  box-shadow: 0 2px 18px rgba(0,0,0,.12);
+}
+aside {
+  background: var(--side);
+  color: var(--side-ink);
+  padding: 2.5rem 1.75rem;
+}
+main { padding: 2.5rem 2.25rem; }
+.avatar {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--side);
+  display: grid; place-items: center;
+  font-size: 2.2rem; font-weight: bold;
+  margin-bottom: 1.25rem;
+}
+h1 { font-size: 2rem; margin: 0; line-height: 1.15; }
+.role { margin: .25rem 0 1.5rem; color: var(--accent); font-style: italic; }
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 .75rem;
+  padding-bottom: .35rem;
+  border-bottom: 2px solid var(--accent);
+}
+aside section, main section { margin-bottom: 1.75rem; }
+ul { margin: 0; padding-left: 1.1rem; }
+li { margin-bottom: .35rem; }
+.contato { list-style: none; padding: 0; }
+.contato li { word-break: break-word; }
+.skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.skills li {
+  margin: 0;
+  padding: .15rem .6rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: .9rem;
+}
+.item header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.item h3 { margin: 0; font-size: 1.05rem; }
+.item time { color: var(--muted); font-size: .9rem; }
+.item .empresa { margin: 0 0 .4rem; color: var(--muted); font-style: italic; }
+.item { margin-bottom: 1.25rem; }
+.idiomas { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .cv { grid-template-columns: 1fr; }
+  main { padding: 2rem 1.5rem; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .cv { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="cv">
+  <aside>
+    <div class="avatar" aria-hidden="true">MA</div>
+    <h1>Marina Alves</h1>
+    <p class="role">Desenvolvedora Front-end</p>
+
+    <section>
+      <h2>Contato</h2>
+      <ul class="contato">
+        <li>marina.alves@email.com</li>
+        <li>(11) 99999-0000</li>
+        <li>São Paulo, SP</li>
+        <li>github.com/marinaalves</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Habilidades</h2>
+      <ul class="skills">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Git</li>
+        <li>Figma</li>
+        <li>Acessibilidade</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <ul class="idiomas" style="list-style:none;padding:0">
+        <li>Português</li><li>Nativo</li>
+        <li>Inglês</li><li>Avançado</li>
+        <li>Espanhol</li><li>Básico</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Perfil</h2>
+      <p>Desenvolvedora front-end com foco em interfaces acessíveis e responsivas. Gosto de transformar layouts em páginas rápidas, organizadas e fáceis de manter.</p>
+    </section>
+
+    <section>
+      <h2>Experiência</h2>
+      <article class="item">
+        <header>
+          <h3>Desenvolvedora Front-end Júnior</h3>
+          <time>2023 – atual</time>
+        </header>
+        <p class="empresa">Studio Pixel</p>
+        <ul>
+          <li>Criei páginas responsivas com HTML, CSS e JavaScript.</li>
+          <li>Reduzi o tempo de carregamento do site principal em 30%.</li>
+          <li>Trabalhei com designers para manter a consistência visual.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <header>
+          <h3>Estagiária de Desenvolvimento Web</h3>
+          <time>2022 – 2023</time>
+        </header>
+        <p class="empresa">Agência Rota Digital</p>
+        <ul>
+          <li>Fiz a manutenção de sites institucionais.</li>
+          <li>Corrigi problemas de layout em diferentes navegadores.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Formação</h2>
+      <article class="item">
+        <header>
+          <h3>Tecnologia em Análise e Desenvolvimento de Sistemas</h3>
+          <time>2020 – 2023</time>
+        </header>
+        <p class="empresa">Faculdade Horizonte</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Projetos</h2>
+      <ul>
+        <li><strong>Lista de tarefas:</strong> aplicativo com filtros e armazenamento local.</li>
+        <li><strong>Portfólio pessoal:</strong> site com layout em grid e modo escuro.</li>
+        <li><strong>Receitas online:</strong> catálogo com busca e cartões responsivos.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

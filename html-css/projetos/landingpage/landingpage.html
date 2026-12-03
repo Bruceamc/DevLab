@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gota — o sensor que avisa a hora de regar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f1f6f3;
+  --surface:#e2ede8;
+  --ink:#10302e;
+  --muted:#47615e;
+  --leaf:#2f6b4f; 
+  --drop:#2563eb; 
+  --sun:#ffc83d; 
+  --on-drop:#fff; 
+  --line:#c4d6cf;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); 
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1f1e; 
+    --surface:#162e2c; 
+    --ink:#e8f3ef; 
+    --muted:#9db8b2;
+    --leaf:#6fcf9f; 
+    --drop:#6ea0ff; 
+    --on-drop:#0e1f1e; 
+    --line:#27423f; 
+    color-scheme:dark;
+  }
+}
+
+:root[data-theme="dark"]
+{
+
+  --paper:#0e1f1e; --surface:#162e2c; --ink:#e8f3ef; --muted:#9db8b2;
+  --leaf:#6fcf9f; --drop:#6ea0ff; --on-drop:#0e1f1e; --line:#27423f; color-scheme:dark;
+}
+*,*::before,
+*::after{
+  box-sizing:border-box
+}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px);
+  scroll-behavior:smooth
+}
+
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+a{color:inherit}
+:focus-visible{
+  outline:3px solid var(--drop);
+  outline-offset:3px;border-radius:4px
+}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+
+/* Cabeçalho */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:4.25rem;gap:1rem}
+.logo{font:800 1.6rem/1 var(--head);text-decoration:none;display:flex;align-items:center;gap:.5rem;letter-spacing:-.02em}
+.logo i{width:.95rem;height:1.2rem;background:var(--drop);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;display:inline-block}
+nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--drop);color:var(--on-drop);font:700 1rem var(--body);padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+header .btn{padding:.6rem 1.2rem}
+
+/* Hero */
+.hero{padding:4.5rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+h1{font:800 clamp(2.5rem,6vw,4.4rem)/1.02 var(--head);letter-spacing:-.035em;margin:0 0 1.25rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.25rem}
+.price{color:var(--muted);font-size:.95rem;margin:0}
+
+/* Vaso com medidor de umidade */
+.pot{position:relative;background:var(--surface);border-radius:2rem;padding:2.5rem 2rem 2rem;display:flex;flex-direction:column;align-items:center}
+.plant{width:150px;height:130px;position:relative}
+.plant span{position:absolute;bottom:0;left:50%;width:14px;height:90px;background:var(--leaf);border-radius:8px;transform-origin:bottom}
+.plant span:nth-child(1){transform:translateX(-50%) rotate(-32deg)}
+.plant span:nth-child(2){transform:translateX(-50%) rotate(0);height:120px}
+.plant span:nth-child(3){transform:translateX(-50%) rotate(32deg)}
+.plant span::after{content:"";position:absolute;top:-10px;left:-14px;width:42px;height:30px;background:var(--leaf);border-radius:0 100% 0 100%}
+.vase{width:210px;height:150px;background:var(--ink);border-radius:.4rem .4rem 2.2rem 2.2rem;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);position:relative;overflow:hidden}
+.vase .soil{position:absolute;inset:0 0 auto;height:100%;background:#6b4a32;transform-origin:bottom}
+.gauge{margin-top:1.75rem;width:100%;max-width:300px}
+.gauge-row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.5rem}
+.track{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:42%;background:var(--drop);border-radius:99px;animation:fill 1.6s .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fill{from{width:100%}}
+.alert{margin-top:1rem;background:var(--sun);color:#10302e;font-weight:700;padding:.5rem 1rem;border-radius:999px;font-size:.95rem}
+
+/* Benefícios */
+.benefits{background:var(--surface);padding:5rem 0}
+h2{font:800 clamp(1.9rem,4vw,2.9rem)/1.1 var(--head);letter-spacing:-.03em;margin:0 0 3rem;max-width:30rem}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.list article{padding:1.75rem 1.75rem 0 0}
+.list article+article{padding-left:1.75rem;border-left:1px solid var(--line)}
+h3{font:700 1.4rem/1.2 var(--head);margin:0 0 .6rem}
+.list p{margin:0;color:var(--muted)}
+.stat{font:800 2.2rem/1 var(--head);color:var(--drop);display:block;margin-bottom:.9rem}
+
+/* Chamada final */
+.final{padding:5rem 0;text-align:left}
+.final .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem}
+.final h2{margin:0}
+
+/* Rodapé */
+footer{background:var(--ink);color:var(--paper);padding:3.5rem 0 2rem}
+:root[data-theme="dark"] footer,:root:not([data-theme="light"]) footer{--f:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{background:var(--surface);color:var(--ink)}}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+footer h4{font:700 1rem var(--head);margin:0 0 .9rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+footer a{text-decoration:none;opacity:.8}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .logo{margin-bottom:.8rem}
+footer p{margin:0;opacity:.75;max-width:22rem}
+.copy{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2);font-size:.9rem;opacity:.7}
+
+@media (max-width:860px){
+  nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .list{grid-template-columns:1fr}
+  .list article+article{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:1.75rem}
+  footer .cols{grid-template-columns:1fr 1fr}
+  footer .cols div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.fill{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><i></i>Gota</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#comprar">Preço</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#comprar">Comprar</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Sua planta avisa quando está com sede.</h1>
+        <p class="lead">A Gota é um sensor que fica na terra e manda um aviso no celular quando chega a hora de regar. Sem adivinhar, sem excesso de água.</p>
+        <div class="cta">
+          <a class="btn" href="#comprar">Comprar por R$ 129</a>
+          <a class="btn ghost" href="#beneficios">Ver como funciona</a>
+        </div>
+        <p class="price">Frete grátis para todo o Brasil. 30 dias para devolver.</p>
+      </div>
+      <div class="pot" role="img" aria-label="Vaso com planta e medidor mostrando 42% de umidade na terra">
+        <div class="plant"><span></span><span></span><span></span></div>
+        <div class="vase"><div class="soil"></div></div>
+        <div class="gauge">
+          <div class="gauge-row"><span>Umidade da terra</span><span>42%</span></div>
+          <div class="track"><div class="fill"></div></div>
+        </div>
+        <div class="alert">Hora de regar a samambaia</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits" id="beneficios">
+    <div class="wrap">
+      <h2>Menos plantas perdidas, mais tempo para você.</h2>
+      <div class="list">
+        <article>
+          <span class="stat">1 aviso</span>
+          <h3>Rega na hora certa</h3>
+          <p>O sensor mede a umidade da terra e avisa só quando a planta precisa de água, não por calendário.</p>
+        </article>
+        <article>
+          <span class="stat">6 meses</span>
+          <h3>Bateria que dura</h3>
+          <p>Uma pilha comum alimenta a Gota por meio ano. Quando estiver acabando, o app lembra você de trocar.</p>
+        </article>
+        <article>
+          <span class="stat">+300</span>
+          <h3>Guia de espécies</h3>
+          <p>Escolha sua planta no app e a Gota ajusta o aviso para ela, de cacto a samambaia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="comprar">
+    <div class="wrap">
+      <h2>Comece com uma planta. Ela agradece.</h2>
+      <a class="btn" href="#comprar">Comprar a Gota</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#"><i></i>Gota</a>
+        <p>Sensor de umidade para plantas de casa. Produto fictício criado como exemplo.</p>
+      </div>
+      <div>
+        <h4>Produto</h4>
+        <ul><li><a href="#beneficios">Benefícios</a></li><li><a href="#comprar">Preço</a></li><li><a href="#">Aplicativo</a></li></ul>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <ul><li><a href="#">Perguntas frequentes</a></li><li><a href="#">Trocas e devoluções</a></li><li><a href="#">Manual</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="mailto:ola@gota.example">ola@gota.example</a></li><li><a href="#">Instagram</a></li></ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 Gota. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
